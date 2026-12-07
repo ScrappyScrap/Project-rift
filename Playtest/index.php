@@ -4,7 +4,6 @@ header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-store');
 require __DIR__ . '/db.php';
 
-// Η HTML διαφεύγει ειδικούς χαρακτήρες ώστε τα στοιχεία χρηστών να είναι ασφαλή.
 function e($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
@@ -128,6 +127,6 @@ $progress = min(100, (int)round($count / max(1, $capacity) * 100));
 <?php foreach ($rows as $row): ?><tr><td><?= e($row['nickname']) ?></td><td><?= e($row['platform']) ?></td><td><?= e(substr($row['created_at'], 0, 10)) ?></td></tr><?php endforeach; ?><?php endif; ?></tbody></table></div><div class="privacy">Τα email δεν εμφανίζονται δημόσια.</div></section>
     </div>
   </main>
-  <footer><span>RIFT LABS / DEMO PROJECT</span><span>ΣΑΕΚ Σερρών · Προγραμματισμός Βάσεων Δεδομένων</span></footer>
+  <footer><span>RIFT LABS</span><span>ΣΑΕΚ Σερρών · Προγραμματισμός Βάσεων Δεδομένων</span></footer>
 </body>
 </html>
