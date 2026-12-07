@@ -20,7 +20,6 @@ $success = $_SESSION['success'] ?? '';
 unset($_SESSION['success']);
 $_SESSION['csrf'] = $_SESSION['csrf'] ?? bin2hex(random_bytes(32));
 
-// INSERT: αποθήκευση της φόρμας στη βάση δεδομένων.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nickname = posted('nickname');
     $email = strtolower(posted('email'));
@@ -42,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             $pdo->beginTransaction();
-            // Κλειδώνουμε το playtest όσο γίνεται η εγγραφή, για να μην ξεπεραστεί η χωρητικότητα.
             $stmt = $pdo->prepare('SELECT capacity FROM playtests WHERE id = ? FOR UPDATE');
             $stmt->execute([$playtestId]);
             $capacity = $stmt->fetchColumn();
@@ -72,7 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// SELECT: εμφάνιση στοιχείων παιχνιδιού και εγγεγραμμένων παικτών.
 try {
     $stmt = $pdo->prepare('SELECT * FROM playtests WHERE id = ?');
     $stmt->execute([$playtestId]);
